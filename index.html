@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Network Monitoring Dashboard</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #172033;
+}
+
+header {
+    background: #14243d;
+    color: white;
+    padding: 22px 30px;
+}
+
+header h1 { margin: 0 0 7px; }
+header p { margin: 0; color: #cbd5e1; }
+
+main {
+    padding: 25px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.card, .panel {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #00000010;
+}
+
+.card h2 {
+    margin: 8px 0;
+    font-size: 28px;
+}
+
+.card p { color: #64748b; margin: 0; }
+
+.panel { margin-bottom: 22px; }
+
+.panel h2 { margin-top: 0; }
+
+.green { color: #16a34a; }
+.red { color: #dc2626; }
+.orange { color: #d97706; }
+
+select, button {
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: white;
+    margin: 5px;
+}
+
+button {
+    background: #1d4ed8;
+    color: white;
+    cursor: pointer;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th, td {
+    padding: 11px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+}
+
+th { background: #f8fafc; }
+
+.heatmap {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(65px, 1fr));
+    gap: 5px;
+    margin-top: 18px;
+}
+
+.cell {
+    padding: 9px 3px;
+    border-radius: 5px;
+    color: white;
+    font-size: 11px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.up { background: #16a34a; }
+.down { background: #dc2626; }
+.missing { background: #94a3b8; }
+
+.legend {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.error { color: #dc2626; }
+
+@media(max-width:600px) {
+    main { padding: 12px; }
+    header { padding: 18px; }
+    table { font-size: 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Network Monitoring System</h1>
+    <p>Night Shift Handover | NOC-1473</p>
+</header>
+
+<main>
+
+<section class="cards">
+    <div class="card">
+        <p>Clean Readings</p>
+        <h2 id="clean">Loading...</h2>
+    </div>
+
+    <div class="card">
+        <p>Total Traffic (GB)</p>
+        <h2 id="traffic">Loading...</h2>
+    </div>
+
+    <div class="card">
+        <p>Unplanned Incidents</p>
+        <h2 class="red" id="incidents">Loading...</h2>
+    </div>
+
+    <div class="card">
+        <p>Mean PRB (%)</p>
+        <h2 id="prb">Loading...</h2>
+    </div>
+
+    <div class="card">
+        <p>Sleeping Cells</p>
+        <h2 class="orange" id="sleepCount">Loading...</h2>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Network Incidents</h2>
+    <p id="incidentSummary">Loading incidents...</p>
+
+    <div style="overflow-x:auto">
+    <table>
+        <thead>
+            <tr>
+                <th>Site ID</th>
+                <th>Start (UTC)</th>
+                <th>End (UTC)</th>
+                <th>Cells</th>
+                <th>Type</th>
+            </tr>
+        </thead>
+        <tbody id="incidentTable"></tbody>
+    </table>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>480-Cell Network Heatmap</h2>
+    <label>Select interval:</label>
+    <select id="timeSelect"></select>
+    <button onclick="loadHeatmap()">Show Status</button>
+
+    <div class="legend">
+        <span class="green">■ Up</span>
+        <span class="red">■ Down</span>
+        <span style="color:#94a3b8">■ Missing</span>
+    </div>
+
+    <div id="heatmap" class="heatmap"></div>
+    <p id="cellCount"></p>
+</section>
+
+<section class="panel">
+    <h2>Sleeping Cell Suspects</h2>
+    <p>Cells identified by the pipeline's sleeping-cell detection.</p>
+    <ul id="sleepList"></ul>
+</section>
+
+<section class="panel">
+    <h2>Pipeline Performance</h2>
+    <p id="performance">Loading...</p>
+</section>
+
+<p id="error" class="error"></p>
+
+</main>
+
+<script>
+const API = "/api";
+
+async function getData(endpoint) {
+    const response = await fetch(API + endpoint);
+    if (!response.ok) {
+        throw new Error("API error: " + response.status);
+    }
+    return response.json();
+}
+
+async function loadDashboard() {
+    try {
+        const summary = await getData("/summary");
+
+        document.getElementById("clean").textContent =
+            Number(summary.clean_readings).toLocaleString();
+
+        document.getElementById("traffic").textContent =
+            Number(summary.total_traffic_gb).toFixed(2);
+
+        document.getElementById("incidents").textContent =
+            summary.unplanned_incidents;
+
+        document.getElementById("prb").textContent =
+            Number(summary.mean_prb_percent).toFixed(2) + "%";
+
+        document.getElementById("performance").textContent =
+            "Workers: " + summary.workers +
+            " | Speed: " + summary.rows_per_second +
+            " rows/second | Raw rows: " +
+            Number(summary.raw_rows).toLocaleString();
+
+        const incidentData = await getData("/incidents");
+
+        document.getElementById("incidentSummary").textContent =
+            "Total: " + incidentData.total +
+            " | Unplanned: " + incidentData.unplanned +
+            " | Planned: " + incidentData.planned;
+
+        const table = document.getElementById("incidentTable");
+        table.innerHTML = "";
+
+        incidentData.items.forEach(item => {
+            const tr = document.createElement("tr");
+
+            const values = [
+                item.site_id,
+                item.start_utc,
+                item.end_utc,
+                (item.cells || []).join(", "),
+                item.planned ? "Planned" : "Unplanned"
+            ];
+
+            values.forEach(value => {
+                const td = document.createElement("td");
+                td.textContent = value ?? "";
+                tr.appendChild(td);
+            });
+
+            table.appendChild(tr);
+        });
+
+        const sleeping = await getData("/sleeping-cells");
+
+        document.getElementById("sleepCount").textContent =
+            sleeping.total;
+
+        const list = document.getElementById("sleepList");
+        list.innerHTML = "";
+
+        sleeping.cells.forEach(cell => {
+            const li = document.createElement("li");
+            li.textContent = cell;
+            list.appendChild(li);
+        });
+
+        const timestamps = await getData("/timestamps");
+        const select = document.getElementById("timeSelect");
+
+        select.innerHTML = "";
+
+        timestamps.timestamps.forEach(ts => {
+            const option = document.createElement("option");
+            option.value = ts;
+            option.textContent = ts;
+            select.appendChild(option);
+        });
+
+        await loadHeatmap();
+
+    } catch (error) {
+        document.getElementById("error").textContent =
+            "Unable to load dashboard: " + error.message;
+    }
+}
+
+async function loadHeatmap() {
+    try {
+        const ts = document.getElementById("timeSelect").value;
+
+        if (!ts) return;
+
+        const data = await getData(
+            "/heatmap?ts=" + encodeURIComponent(ts)
+        );
+
+        const heatmap = document.getElementById("heatmap");
+        heatmap.innerHTML = "";
+
+        data.items.forEach(item => {
+            const div = document.createElement("div");
+
+            div.className = "cell " + item.status;
+            div.textContent = item.cell_id;
+            div.title = item.cell_id + " : " + item.status;
+
+            heatmap.appendChild(div);
+        });
+
+        document.getElementById("cellCount").textContent =
+            "Cells displayed: " + data.total_cells +
+            " | Interval: " + data.timestamp;
+
+    } catch (error) {
+        document.getElementById("error").textContent =
+            "Heatmap error: " + error.message;
+    }
+}
+
+loadDashboard();
+</script>
+
+</body>
+</html>
