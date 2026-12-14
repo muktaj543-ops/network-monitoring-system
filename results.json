@@ -1,0 +1,235 @@
+{
+  "handover_ref": "NOC-1473",
+  "raw_rows": 278121,
+  "clean_readings": 272739,
+  "total_traffic_gb": 72980.37,
+  "unplanned_incidents": 17,
+  "mean_prb_percent": 42.12,
+  "sleeping_cells": [
+    "MH1103-1",
+    "MH4742-3",
+    "MH4759-3",
+    "MH9919-2"
+  ],
+  "workers": 4,
+  "elapsed_seconds": 26.718,
+  "rows_per_second": 10409.33,
+  "incident_details": [
+    {
+      "site_id": "MH1048",
+      "start_utc": "2026-12-08T22:30:00+00:00",
+      "end_utc": "2026-12-08T23:10:00+00:00",
+      "cells": [
+        "MH1048-1",
+        "MH1048-2",
+        "MH1048-3"
+      ],
+      "planned": true
+    },
+    {
+      "site_id": "MH1239",
+      "start_utc": "2026-12-08T12:00:00+00:00",
+      "end_utc": "2026-12-08T12:40:00+00:00",
+      "cells": [
+        "MH1239-1",
+        "MH1239-2",
+        "MH1239-3"
+      ],
+      "planned": false
+    },
+    {
+      "site_id": "MH2684",
+      "start_utc": "2026-12-07T04:30:00+00:00",
+      "end_utc": "2026-12-07T04:45:00+00:00",
+      "cells": [
+        "MH2684-1",
+        "MH2684-3"
+      ],
+      "planned": false
+    },
+    {
+      "site_id": "MH3121",
+      "start_utc": "2026-12-08T21:15:00+00:00",
+      "end_utc": "2026-12-08T22:00:00+00:00",
+      "cells": [
+        "MH3121-1",
+        "MH3121-2",
+        "MH3121-3"
+      ],
+      "planned": true
+    },
+    {
+      "site_id": "MH3181",
+      "start_utc": "2026-12-08T16:25:00+00:00",
+      "end_utc": "2026-12-08T17:55:00+00:00",
+      "cells": [
+        "MH3181-1",
+        "MH3181-2"
+      ],
+      "planned": false
+    },
+    {
+      "site_id": "MH3618",
+      "start_utc": "2026-12-07T20:20:00+00:00",
+      "end_utc": "2026-12-07T21:40:00+00:00",
+      "cells": [
+        "MH3618-1",
+        "MH3618-2",
+        "MH3618-3"
+      ],
+      "planned": true
+    },
+    {
+      "site_id": "MH6145",
+      "start_utc": "2026-12-07T21:45:00+00:00",
+      "end_utc": "2026-12-07T22:50:00+00:00",
+      "cells": [
+        "MH6145-1",
+        "MH6145-2",
+        "MH6145-3"
+      ],
+      "planned": true
+    },
+    {
+      "site_id": "MH7348",
+      "start_utc": "2026-12-07T22:00:00+00:00",
+      "end_utc": "2026-12-07T22:55:00+00:00",
+      "cells": [
+        "MH7348-1",
+        "MH7348-2",
+        "MH7348-3"
+      ],
+      "planned": true
+    },
+    {
+      "site_id": "MH9555",
+      "start_utc": "2026-12-08T12:35:00+00:00",
+      "end_utc": "2026-12-08T13:25:00+00:00",
+      "cells": [
+        "MH9555-2"
+      ],
+      "planned": false
+    },
+    {
+      "site_id": "MH3158",
+      "start_utc": "2026-12-07T22:50:00+00:00",
+      "end_utc": "2026-12-07T23:35:00+00:00",
+      "cells": [
+        "MH3158-1"
+      ],
+      "planned": false
+    },
+    {
+      "site_id": "MH3221",
+      "start_utc": "2026-12-08T19:50:00+00:00",
+      "end_utc": "2026-12-08T20:25:00+00:00",
+      "cells": [
+        "MH3221-1"
+      ],
+      "planned": false
+    },
+    {
+      "site_id": "MH3612",
+      "start_utc": "2026-12-07T22:00:00+00:00",
+      "end_utc": "2026-12-07T22:10:00+00:00",
+      "cells": [
+        "MH3612-2"
+      ],
+      "planned": false
+    },
+    {
+      "site_id": "MH6202",
+      "start_utc": "2026-12-07T11:55:00+00:00",
+      "end_utc": "2026-12-07T13:20:00+00:00",
+      "cells": [
+        "MH6202-1",
+        "MH6202-2",
+        "MH6202-3"
+      ],
+      "planned": false
+    },
+    {
+      "site_id": "MH7912",
+      "start_utc": "2026-12-07T17:10:00+00:00",
+      "end_utc": "2026-12-07T18:50:00+00:00",
+      "cells": [
+        "MH7912-1",
+        "MH7912-2",
+        "MH7912-3"
+      ],
+      "planned": false
+    },
+    {
+      "site_id": "MH2294",
+      "start_utc": "2026-12-08T07:20:00+00:00",
+      "end_utc": "2026-12-08T07:50:00+00:00",
+      "cells": [
+        "MH2294-1"
+      ],
+      "planned": false
+    },
+    {
+      "site_id": "MH6858",
+      "start_utc": "2026-12-08T20:20:00+00:00",
+      "end_utc": "2026-12-08T20:40:00+00:00",
+      "cells": [
+        "MH6858-2"
+      ],
+      "planned": false
+    },
+    {
+      "site_id": "MH8297",
+      "start_utc": "2026-12-08T03:25:00+00:00",
+      "end_utc": "2026-12-08T04:15:00+00:00",
+      "cells": [
+        "MH8297-3"
+      ],
+      "planned": false
+    },
+    {
+      "site_id": "MH8430",
+      "start_utc": "2026-12-08T19:15:00+00:00",
+      "end_utc": "2026-12-08T20:10:00+00:00",
+      "cells": [
+        "MH8430-2"
+      ],
+      "planned": false
+    },
+    {
+      "site_id": "MH9897",
+      "start_utc": "2026-12-07T23:45:00+00:00",
+      "end_utc": "2026-12-07T23:55:00+00:00",
+      "cells": [
+        "MH9897-1"
+      ],
+      "planned": false
+    },
+    {
+      "site_id": "MH1047",
+      "start_utc": "2026-12-08T13:05:00+00:00",
+      "end_utc": "2026-12-08T13:15:00+00:00",
+      "cells": [
+        "MH1047-1"
+      ],
+      "planned": false
+    },
+    {
+      "site_id": "MH2334",
+      "start_utc": "2026-12-07T02:05:00+00:00",
+      "end_utc": "2026-12-07T02:25:00+00:00",
+      "cells": [
+        "MH2334-2"
+      ],
+      "planned": false
+    },
+    {
+      "site_id": "MH7401",
+      "start_utc": "2026-12-08T18:50:00+00:00",
+      "end_utc": "2026-12-08T19:30:00+00:00",
+      "cells": [
+        "MH7401-1"
+      ],
+      "planned": false
+    }
+  ]
+}
